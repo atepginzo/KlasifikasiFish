@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Klasifikasi Spesies Ikan</title>
+    <!-- 
+        Memuat file CSS dari folder /static/. 
+        url_for adalah fungsi Flask untuk menghasilkan URL.
+    -->
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+
+    <div class="container">
+        <h1>Prediktor Spesies Ikan</h1>
+        <p>Masukkan karakteristik fisik ikan untuk memprediksi spesiesnya menggunakan model Random Forest.</p>
+
+        <!-- 
+            Form ini akan mengirim data ke route '/predict' 
+            menggunakan metode 'POST' saat tombol submit ditekan.
+        -->
+        <form action="{{ url_for('predict') }}" method="POST">
+            <div class="form-grid">
+                <!-- Fitur-fitur input -->
+                <div class="form-group">
+                    <label for="weight">Berat (Weight) (gram)</label>
+                    <input type="number" step="any" id="weight" name="weight" placeholder="Contoh: 242.0" required>
+                </div>
+                
+                <div class="form-group">
+                    <label for="length1">Panjang Vertikal (Length1) (cm)</label>
+                    <input type="number" step="any" id="length1" name="length1" placeholder="Contoh: 23.2" required>
+                </div>
+                
+                <div class="form-group">
+                    <label for="length2">Panjang Diagonal (Length2) (cm)</label>
+                    <input type="number" step="any" id="length2" name="length2" placeholder="Contoh: 25.4" required>
+                </div>
+                
+                <div class="form-group">
+                    <label for="length3">Panjang Silang (Length3) (cm)</label>
+                    <input type="number" step="any" id="length3" name="length3" placeholder="Contoh: 30.0" required>
+                </div>
+                
+                <div class="form-group">
+                    <label for="height">Tinggi (Height) (cm)</label>
+                    <input type="number" step="any" id="height" name="height" placeholder="Contoh: 11.52" required>
+                </div>
+                
+                <div class="form-group">
+                    <label for="width">Lebar (Width) (cm)</label>
+                    <input type="number" step="any" id="width" name="width" placeholder="Contoh: 4.02" required>
+                </div>
+            </div>
+
+            <button type="submit" class="btn-predict">Prediksi Spesies</button>
+        </form>
+
+        <!-- 
+            Area ini hanya akan tampil jika variabel 'prediction_text' 
+            ada (dikirim dari Flask setelah prediksi).
+        -->
+        {% if prediction_text %}
+            <div class="result-box" id="predictionResult">
+                <h2>{{ prediction_text }}</h2>
+                <h3>{{ confidence_text }}</h3>
+            </div>
+        {% endif %}
+
+        <!-- Area untuk menampilkan plot jika diinginkan -->
+        <div class="plot-container">
+            <div class="plot-item">
+                <h3>Confusion Matrix (dari Training)</h3>
+                <img src="{{ url_for('static', filename='confusion_matrix.png') }}" alt="Confusion Matrix">
+            </div>
+            <div class="plot-item">
+                <h3>ROC Curve (dari Training)</h3>
+                <img src="{{ url_for('static', filename='roc_curve.png') }}" alt="ROC Curve">
+            </div>
+        </div>
+
+    </div>
+
+</body>
+</html>

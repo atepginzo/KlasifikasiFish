@@ -1,0 +1,18 @@
+Virtual Environment
+
+venv/
+*.venv
+.venv
+
+Python cache
+
+pycache/
+*.pyc
+
+Dataset (karena diunduh oleh skrip)
+
+Fish.csv
+
+OS-specific files
+
+.DS_Store
